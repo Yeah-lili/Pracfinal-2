@@ -4,7 +4,7 @@ import { StatusCodes } from "http-status-codes";
 import config from "../config";
 import { pool } from "../db";
 import type { JwtUserPayload, UserRole } from "../types";
-import AppError from "../utility/AppError";
+import AppError from "../utils/AppError";
 
 const auth = (...roles: UserRole[]) => {
   return async (req: Request, res: Response, next: NextFunction) => {

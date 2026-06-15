@@ -1,8 +1,8 @@
 import type { Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
-import catchAsync from "../../utility/catchAsync";
-import sendResponse from "../../utility/sendResponse";
-import AppError from "../../utility/AppError";
+import catchAsync from "../../utils/catchAsync";
+import sendResponse from "../../utils/sendResponse";
+import AppError from "../../utils/AppError";
 import type { IssueStatus } from "../../types";
 import { issueService } from "./issue.service";
 
@@ -33,7 +33,8 @@ const getAllIssues = catchAsync(async (req: Request, res: Response) => {
 });
 
 const getSingleIssue = catchAsync(async (req: Request, res: Response) => {
-  const result = await issueService.getSingleIssueFromDb(req.params.id);
+  const id = req.params.id as string;
+  const result = await issueService.getSingleIssueFromDb(id);
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -47,8 +48,8 @@ const updateIssue = catchAsync(async (req: Request, res: Response) => {
   if (!req.user) {
     throw new AppError(StatusCodes.UNAUTHORIZED, "Unauthorized access");
   }
-
-  const result = await issueService.updateIssueFromDb(req.body, req.params.id, req.user);
+  const id = req.params.id as string;
+  const result = await issueService.updateIssueFromDb(req.body, id, req.user);
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -64,8 +65,8 @@ const updateIssueStatus = catchAsync(async (req: Request, res: Response) => {
   if (!status) {
     throw new AppError(StatusCodes.BAD_REQUEST, "Status is required");
   }
-
-  const result = await issueService.updateIssueStatusFromDb(status, req.params.id);
+  const id = req.params.id as string;
+  const result = await issueService.updateIssueStatusFromDb(status, id);
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,
@@ -76,7 +77,8 @@ const updateIssueStatus = catchAsync(async (req: Request, res: Response) => {
 });
 
 const deleteIssue = catchAsync(async (req: Request, res: Response) => {
-  await issueService.deleteIssueFromDb(req.params.id);
+  const id = req.params.id as string;
+  await issueService.deleteIssueFromDb(id);
 
   sendResponse(res, {
     statusCode: StatusCodes.OK,

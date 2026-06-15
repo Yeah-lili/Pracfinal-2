@@ -4,7 +4,7 @@ import { StatusCodes } from "http-status-codes";
 import { pool } from "../../db";
 import config from "../../config";
 import type { JwtUserPayload, PublicUser, UserRole } from "../../types";
-import AppError from "../../utility/AppError";
+import AppError from "../../utils/AppError";
 import type { LoginPayload, SignupPayload } from "./auth.interface";
 
 const validRoles: UserRole[] = ["contributor", "maintainer"];

@@ -1,7 +1,7 @@
 import { StatusCodes } from "http-status-codes";
 import { pool } from "../../db";
 import type { IssueRow, IssueStatus, IssueType, IssueWithReporter, JwtUserPayload, ReporterInfo } from "../../types";
-import AppError from "../../utility/AppError";
+import AppError from "../../utils/AppError";
 import type { CreateIssuePayload, GetIssuesQuery, UpdateIssuePayload } from "./issue.interface";
 
 type SqlValue = string | number | number[];

@@ -1,6 +1,6 @@
 import type { ErrorRequestHandler } from "express";
 import { StatusCodes } from "http-status-codes";
-import AppError from "../utility/AppError";
+import AppError from "../utils/AppError";
 
 const globalErrorHandler: ErrorRequestHandler = (err, req, res, next) => {
   const statusCode = err instanceof AppError ? err.statusCode : StatusCodes.INTERNAL_SERVER_ERROR;
